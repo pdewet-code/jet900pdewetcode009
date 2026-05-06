@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jet — Smart AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-left">
+        <img id="logo" src="logo.svg" alt="Jet logo" />
+        <div>
+          <h1>Jet</h1>
+          <p class="tag">A smart, local-first assistant</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <aside class="sidebar">
+        <div class="sessions">
+          <div class="sessions-header">
+            <strong>Conversations</strong>
+            <button id="newSession">New</button>
+          </div>
+          <ul id="sessionList"></ul>
+        </div>
+
+        <div class="sidebar-block">
+          <strong>Contacts</strong>
+          <ul id="contactsList"></ul>
+          <button id="broadcastBtn">Send to everyone</button>
+        </div>
+
+        <div class="sidebar-block">
+          <strong>Knowledge</strong>
+          <button id="manageFacts">Manage Facts</button>
+        </div>
+      </aside>
+
+      <section class="center">
+        <section class="chat" id="chat"></section>
+
+        <form id="composer" class="composer">
+          <button type="button" id="voiceBtn" title="Voice input">🎙️</button>
+          <input id="input" placeholder="Ask Jet something..." autocomplete="off" />
+          <button id="send" type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="controls">
+        <label><input type="checkbox" id="tts" checked /> Speak replies</label>
+        <button id="clear">Clear Chat</button>
+
+        <div class="learn">
+          <input id="learnInput" placeholder="Teach Jet: e.g. 'Paris is the capital of France'" />
+          <button id="learnBtn">Teach</button>
+        </div>
+
+        <div class="data">
+          <button id="exportBtn">Export Data</button>
+          <input type="file" id="importInput" accept="application/json" />
+        </div>
+
+        <div class="llm">
+          <strong>Smart AI</strong>
+          <label><input type="checkbox" id="smartEnable" checked /> Use cloud AI (Claude via Netlify AI Gateway)</label>
+          <small>On by default. Falls back to local rules if the AI endpoint is unreachable.</small>
+        </div>
+        <div class="llm">
+          <strong>Custom LLM (optional override)</strong>
+          <label>Enable: <input type="checkbox" id="llmEnable" /></label>
+          <label>Provider: <select id="llmProvider"><option value="openai">OpenAI</option></select></label>
+          <label>API Key: <input id="llmKey" type="password" placeholder="sk-..." /></label>
+          <small>Bring your own key. When enabled, this overrides the built-in Smart AI.</small>
+        </div>
+        <div class="embeddings">
+          <strong>Semantic Search / Embeddings</strong>
+          <label>Enable: <input type="checkbox" id="embEnable" /></label>
+          <label>Provider: <select id="embProvider"><option value="local">Local TF-IDF</option><option value="openai">OpenAI</option></select></label>
+          <label>API Key: <input id="embKey" type="password" placeholder="sk-... (for OpenAI)" /></label>
+          <button id="buildEmbeddings">Build Embeddings (knowledge)</button>
+          <small>Local TF-IDF is immediate; OpenAI embeddings require key and will call the API when building.</small>
+        </div>
+
+        <div class="dictionary">
+          <strong>Offline Dictionary</strong>
+          <label>Import JSON: <input type="file" id="importDict" accept="application/json" /></label>
+          <small>Upload a JSON dictionary (word → definitions) to enable offline lookups.</small>
+        </div>
+        <div class="language">
+          <strong>Language</strong>
+          <label for="langSelect">Choose language:</label>
+          <select id="langSelect">
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="ja">Japanese</option>
+            <option value="af">Afrikaans</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="zu">Zulu</option>
+          </select>
+          <small>Choose Jet's reply and TTS language.</small>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Facts management modal -->
+    <div id="factsModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <div class="modal-header"><strong>Facts & Knowledge</strong><button id="closeFacts">Close</button></div>
+        <div class="modal-body">
+          <input id="factSearch" placeholder="Search facts..." />
+          <ul id="factsList"></ul>
+          <div id="factEditor" class="hidden">
+            <input id="editSubject" placeholder="Subject" />
+            <input id="editObject" placeholder="Object" />
+            <button id="saveFact">Save</button>
+            <button id="deleteFact">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <small>Jet uses Claude via the Netlify AI Gateway for smart replies, with a local-first fallback.</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

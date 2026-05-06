@@ -1,0 +1,60 @@
+:root{--bg:#0f1720;--card:#0b1220;--accent:#4f46e5;--muted:#9ca3af}
+*{box-sizing:border-box}
+.body-theme{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#041025,#081426);color:#e6eef8;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.app{width:720px;max-width:96%;border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgba(2,6,23,0.75);background:linear-gradient(180deg,#07172a 0%, #071b2f 100%);border:1px solid rgba(255,255,255,0.02)}
+header{padding:18px 22px;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:20px;color:var(--accent)}
+.tag{margin:4px 0 0;color:var(--muted);font-size:12px}
+
+.header-left{display:flex;align-items:center;gap:12px}
+#logo{width:48px;height:48px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,0.02);padding:6px}
+main{padding:16px}
+.chat{max-height:460px;overflow:auto;padding:14px;background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent);border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.msg{padding:12px 14px;margin:10px 0;border-radius:12px;max-width:78%;line-height:1.35}
+.msg.user{background:linear-gradient(90deg,rgba(79,70,229,0.22),rgba(79,70,229,0.14));margin-left:auto;color:#fff;box-shadow:0 6px 18px rgba(79,70,229,0.06)}
+.msg.Jet{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));color:#dbeafe;border:1px solid rgba(255,255,255,0.02)}
+
+.msg.typing{opacity:0.9;font-style:italic}
+.composer{display:flex;gap:8px;margin-top:12px}
+.composer input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01);color:inherit}
+.composer button{padding:10px 14px;border-radius:10px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+.composer button:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.composer button:active{transform:none}
+.controls{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:12px;color:var(--muted);font-size:13px}
+footer{padding:12px 16px;border-top:1px solid rgba(255,255,255,0.03);font-size:12px;color:var(--muted)}
+
+@media (max-width:720px){.app{width:94%}}
+
+/* Layout for sidebar + center + controls */
+main{display:flex;gap:12px}
+.sidebar{width:180px;padding:8px;background:rgba(255,255,255,0.02);border-radius:8px}
+.sidebar .sessions-header{display:flex;justify-content:space-between;align-items:center}
+.sidebar ul{list-style:none;padding:0;margin:8px 0}
+.sidebar li{padding:6px;border-radius:6px;margin-bottom:6px;cursor:pointer}
+.sidebar li.active{background:rgba(79,70,229,0.16)}
+.center{flex:1;display:flex;flex-direction:column}
+.controls{width:260px;padding:8px;background:rgba(255,255,255,0.02);border-radius:8px;flex-shrink:0}
+
+.controls .embeddings, .controls .dictionary{margin-top:8px}
+.controls input[type="file"]{color:transparent}
+
+/* buttons */
+button{cursor:pointer}
+.composer button, .sidebar button, .controls button{transition:all .12s ease}
+.controls button{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;color:inherit}
+.controls button:hover{background:rgba(255,255,255,0.02)}
+
+/* logo styling */
+#logo{width:54px;height:54px;object-fit:contain;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:6px}
+
+/* Modal */
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);}
+.modal[aria-hidden="true"]{display:none}
+.modal-content{width:640px;max-width:94%;background:#07172a;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+.modal-body{margin-top:8px}
+.modal-body input{width:100%;padding:8px;margin-bottom:8px}
+.modal-body ul{max-height:320px;overflow:auto;list-style:none;padding:0;margin:0}
+.modal-body li{padding:8px;border-bottom:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between}
+.hidden{display:none}
+
